@@ -30,3 +30,13 @@ public:
 };
 ```
 Most of the parser methods for infix operators have a call back into `parser->parseExpression` to get the next AST node.  In addition, they pass in the precedence of the current operator in order to decide how tightly to bind the following parts of the expression.
+
+### Main parser class
+
+#### Registering grammar
+The parser class contains 4 methods for registering parts of the expression syntax.  `prefix` and `infixLeft/Right` call into `registerPrefixTok()` and `registerInfixTok()`.  These are used to insert a token type and shared pointer referring to a parser class into the map of prefix or infix operators. The map is used to check if an operator exists within the language and return its parser and precedence.
+This method allows me to be flexible with the grammars I define.  Once the system is set up, it is very easy to add more operators and expression syntaxes to the parser.
+
+#### Parser::parseExpression()
+This method is responsible for advancing the token stream and dealing with the next token it finds.  The first token read is assumed to be a prefix, (numbers and identifiers are dealt with as prefixes).  If the prefix can't be found in the prefix map and error is returned.
+Once the prefix has been parsed, we peek at the precedence of the next token.  If this is greater than the current precedence, we parse the next token.  This means that the compiler will parse an expression such as `1 + 2 * 3` correctly as `1 + (2 * 3)` instead of `(1 + 2) * 3`.

@@ -1,0 +1,2 @@
+## Language specification
+This is a document detailing the specifics of the language implemented with this compiler.  My minimum viable product is a Turing complete language which can be used to implement basic to medium complexity programs.

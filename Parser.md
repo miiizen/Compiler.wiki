@@ -39,4 +39,4 @@ This method allows me to be flexible with the grammars I define.  Once the syste
 
 #### Parser::parseExpression()
 This method is responsible for advancing the token stream and dealing with the next token it finds.  The first token read is assumed to be a prefix, (numbers and identifiers are dealt with as prefixes).  If the prefix can't be found in the prefix map and error is returned.
-Once the prefix has been parsed, we peek at the precedence of the next token.  If this is greater than the current precedence, we parse the next token.  This means that the compiler will parse an expression such as `1 + 2 * 3` correctly as `1 + (2 * 3)` instead of `(1 + 2) * 3`.
+Once the prefix has been parsed, we try to parse the next token as an infix operator.  We peek at the precedence of the next token and if this is greater than the current precedence, (and the token is an infix operator) we parse the next token.  This means that the compiler will parse an expression such as `1 + 2 * 3` correctly as `1 + (2 * 3)` instead of `(1 + 2) * 3`.

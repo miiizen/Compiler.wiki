@@ -1,5 +1,6 @@
 ## Parser
-This is quite complex, the real meat of the compiler.  The approach I have taken is known as [Pratt](https://tdop.github.io/) parsing or 'Top down operator precedence' parsing.  It appears to be the most flexible option for parsing expressions out there, despite the implementation becoming quite complex quite quickly
+This is quite complex, the real meat of the compiler.  The approach I have taken is known as [Pratt](https://tdop.github.io/) parsing or 'Top down operator precedence' parsing.  It appears to be the most flexible option for parsing expressions out there, despite the implementation becoming quite complex quite quickly.
+Pratt's original paper is meant for functional languages in which everything is a nestable expression.  Small changes must be made for this algorithm to include statements found in most languages.
 The implementation found in my parser is composed of several small chunks of parsing code represented as different classes.  These all inherit from two interfaces.
 
 ### IPrefixParser

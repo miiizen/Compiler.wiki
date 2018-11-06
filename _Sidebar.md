@@ -5,3 +5,4 @@
   - [Parser](Parser)
 * Language docs
   - [Grammar](Grammar)
+  - [Some Language Examples](Some-language-examples)

@@ -8,9 +8,10 @@ class AST
 {
 public:
 	virtual ~AST() = default;
+	virtual ASTType getType() = 0;
 };
 ```
-All AST nodes inherit from this base.  Inheritance/polymorphism in C++ is implemented through pointers.  When passing AST nodes around the program, they are passed in the form of smart pointers.
+All AST nodes inherit from this base.  Inheritance/polymorphism in C++ is implemented through pointers.  When passing AST nodes around the program, they are passed in the form of smart pointers.  The type of the AST is returned by the `getType()` method, removing the need for dynamic casts as were used earlier.
 
 ### Names and numbers
 The most basic AST nodes are those representing names (identifiers for functions and variables) and numbers.  These have one extra member representing the name (string) or value of the number (double).
@@ -19,12 +20,14 @@ The most basic AST nodes are those representing names (identifiers for functions
 Nodes that hold expressions together such as operators or assignments have members that represent the operands of the expression.  For example, a binary node is represented thus:
 ```cpp
 class BinaryOpAST : public AST {
+	ASTType type = ASTType::BINARYOP;
 	TokenType op;
 	std::unique_ptr<AST> lhs, rhs;
 
 public:
 	BinaryOpAST(TokenType op, std::unique_ptr<AST> lhs, std::unique_ptr<AST> rhs)
-	: op(op), lhs(std::move(lhs)), rhs(std::move(rhs)) {}
+		: op(op), lhs(std::move(lhs)), rhs(std::move(rhs)) {}
+	virtual ASTType getType() { return type; };
 };
 ```
 Prefix and postfix operators can be represented with just one unary operator class.

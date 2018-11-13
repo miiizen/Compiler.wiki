@@ -2,6 +2,7 @@
   - [Token](Token)
   - [Scanner](Scanner)
   - [AST](Abstract-syntax-tree)
+  - [Visitor](Visitor)
   - [Parser](Parser)
 * Language docs
   - [Grammar](Grammar)

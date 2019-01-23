@@ -19,8 +19,7 @@ Each AST node has an `accept` method.  This is a hook in for the visitor class a
 // Visitor hook
 virtual void accept(Visitor &v) { v.visit(unique_ptr<NumberAST>(this)); };
 ```
-
-The visitor will traverse the tree in postorder.  This ensures the deepest nodes will be visited first.
+The visitor should be used to implement classes that will perform different passes on the tree.  For example, one might check types, another will create a symbol table for all the variables, another to check for dead code.  These will all need different traversal methods. eg postorder.  This ensures the deepest nodes will be visited first.
 ```
 def visit(node):
   lhs = visit(node->left)

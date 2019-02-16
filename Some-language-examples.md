@@ -21,6 +21,13 @@ ENDDEF
 ```
 The evaluation of the last expression is the return value of the function.
 
+Functions can be defined as external.  This means that a definition exists elsewhere and will be linked later.
+```
+DEFINE EXT printd(x)
+DEFINE EXT sin(x)
+```
+This allows the language to use functions from the c standard library and any user defined functions which may also be linked.
+
 ### If/else statements
 ```
 IF 5 < 6 THEN

@@ -41,6 +41,19 @@ IF 4==2 THEN
 ENDIF
 ```
 
+Using else-if is currently 'quirky' and needs fixing.  
+```
+IF a < b THEN
+    ...
+ELSE IF b < c THEN
+    ...
+ELSE IF c == d THEN
+    ...
+ENDIF
+ENDIF
+ENDIF
+```
+
 ### For loops
 An identifier, start value, end value and optional step are needed
 ```

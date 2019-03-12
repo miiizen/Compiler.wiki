@@ -18,9 +18,9 @@ The language covers most operators.
 
 #### Assignment
 ```bnf
-<assign_stmt> : set <id> = <expr>
+<assign_stmt> : <id> = <expr>
 ```
-Variables are set with the keyword `set`.  They can be set to an expression, string literal or number.  They can be referenced with the identifier used to set them
+Variables are set with the `=` assignment operator.  They can be set to an expression, string literal or number.  They can be referenced with the identifier used to set them
 
 #### Maths expressions
 ```bnf

@@ -6,11 +6,10 @@ The basic types included are numbers and string literals.  Numbers are represent
 
 ```bnf
 <digit> : [0-1]+
-<number> : <digit>
+<number> ::= [<digit>]+.[<digit>]+
 
-<string> : [\w]+
-<id> : <string>
-<string_lit> : " <string>* "
+<id> : identifier ::= [a-zA-Z][a-zA-Z0-9]*
+<string_lit> ::= " [\w*] "
 ```
 
 ### Expressions and operators

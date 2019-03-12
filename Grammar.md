@@ -5,11 +5,14 @@ This is a document detailing the specifics of the language implemented with this
 The basic types included are numbers and string literals.  Numbers are represented as floats internally.  Numbers can be used in expressions, strings can be assigned to variables, passed into functions etc.  Strings outside of quotes must be keywords or identifiers.
 
 ```bnf
-<digit> : [0-1]+
+<digit> : [0-9]+
 <number> ::= [<digit>]+.[<digit>]+
 
 <id> : identifier ::= [a-zA-Z][a-zA-Z0-9]*
 <string_lit> ::= " [\w*] "
+
+<op> ::= ['+' | '-' | '*' | '/' | '^' | '%' | '=' | '>' | '<' | '!' | '|' | '&']+
+<whitespace> ::= [' ' | '\n' | '\t']+
 ```
 
 ### Expressions and operators
